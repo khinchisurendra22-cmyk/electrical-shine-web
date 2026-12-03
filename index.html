@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Electrical Shine Institute | Live Classes, Whiteboard, Test Series & Notes</title>
+  <style>
+    :root {
+      --primary: #0f2952;
+      --primary-light: #1e40af;
+      --accent: #f59e0b;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --success: #16a34a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 76px; }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff; padding: 11px 14px; position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.16);
+    }
+    .brand { display: flex; align-items: center; gap: 9px; }
+    .logo-svg {
+      width: 40px; height: 40px; background: #fff; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-text h1 { font-size: 15px; font-weight: 700; }
+    .brand-text p { font-size: 10.5px; color: #fde68a; font-weight: 500; }
+    .hdr-actions { display: flex; gap: 6px; align-items: center; }
+    .admin-pill {
+      background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3);
+      padding: 6px 9px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .login-btn {
+      background: var(--accent); color: #0f172a; border: none; padding: 6px 11px;
+      border-radius: 8px; font-weight: 700; font-size: 11.5px; cursor: pointer;
+    }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Banner Slider */
+    .banner-wrap { padding: 12px 14px 4px; }
+    .banner-slider { position: relative; overflow: hidden; border-radius: 14px; box-shadow: 0 4px 12px rgba(15,41,82,0.12); }
+    .slides { display: flex; transition: transform 0.45s ease; }
+    .slide {
+      min-width: 100%; padding: 16px; color: #fff;
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 128px;
+    }
+    .s1 { background: linear-gradient(120deg, #0f2952, #2563eb); }
+    .s2 { background: linear-gradient(120deg, #991b1b, #dc2626); }
+    .s3 { background: linear-gradient(120deg, #064e3b, #059669); }
+    .slide-tag {
+      display: inline-block; background: rgba(255,255,255,0.22); padding: 3px 8px;
+      border-radius: 6px; font-size: 10px; font-weight: 700; width: fit-content; margin-bottom: 5px;
+    }
+    .slide h2 { font-size: 16px; margin-bottom: 3px; }
+    .slide p { font-size: 11.5px; opacity: 0.92; margin-bottom: 9px; }
+    .slide-cta {
+      background: #fff; color: var(--primary); border: none; padding: 6px 12px;
+      border-radius: 6px; font-size: 11.5px; font-weight: 700; width: fit-content; cursor: pointer;
+    }
+    .dots { display: flex; justify-content: center; gap: 6px; margin-top: 7px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #cbd5e1; }
+    .dot.active { width: 18px; border-radius: 4px; background: var(--primary-light); }
+
+    /* Section Headings */
+    .sec-head { padding: 13px 16px 7px; display: flex; justify-content: space-between; align-items: center; }
+    .sec-head h3 { font-size: 14.5px; font-weight: 700; color: var(--primary); }
+    .sec-head span { font-size: 11px; color: var(--muted); }
+
+    /* Highlighted Cards (Live + Test Series) */
+    .quick-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 4px 14px 6px; }
+    .q-card {
+      border-radius: 13px; padding: 12px; cursor: pointer; display: flex; flex-direction: column; gap: 6px;
+    }
+    .q-ts { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 1.5px solid #f59e0b; }
+    .q-live { background: linear-gradient(135deg, #fef2f2, #fee2e2); border: 1.5px solid #ef4444; }
+    .q-top { display: flex; justify-content: space-between; align-items: center; }
+    .q-badge { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 99px; }
+    .q-ts .q-badge { background: #f59e0b; color: #fff; }
+    .q-live .q-badge { background: #dc2626; color: #fff; }
+    .q-card h4 { font-size: 13.5px; font-weight: 700; }
+    .q-card p { font-size: 11px; color: var(--muted); }
+
+    /* Exam Folders Grid */
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 14px; }
+    .folder-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 13px;
+      padding: 13px 11px; cursor: pointer; box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+    }
+    .f-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
+    .f-icon {
+      width: 36px; height: 36px; border-radius: 9px; display: flex; align-items: center;
+      justify-content: center; font-weight: 800; font-size: 12px; color: #fff;
+    }
+    .f-count { font-size: 10px; background: #eff6ff; color: #1d4ed8; padding: 2px 7px; border-radius: 99px; font-weight: 600; }
+    .folder-card h4 { font-size: 13.5px; font-weight: 700; margin-bottom: 2px; }
+    .folder-card p { font-size: 11px; color: var(--muted); line-height: 1.3; }
+
+    /* YouTube Live & Classes View */
+    .yt-player-box {
+      margin: 12px 14px; background: #000; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+    .yt-frame { width: 100%; aspect-ratio: 16 / 9; border: none; display: block; }
+    .yt-now { background: #fff; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; }
+    .yt-now h4 { font-size: 14px; color: var(--primary); }
+    .live-dot {
+      background: #fee2e2; color: #dc2626; font-size: 10.5px; font-weight: 800;
+      padding: 3px 8px; border-radius: 99px;
+    }
+    .class-list { padding: 6px 14px; display: flex; flex-direction: column; gap: 9px; }
+    .class-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .class-card h5 { font-size: 13.5px; margin-bottom: 2px; }
+    .class-card span { font-size: 11px; color: var(--muted); }
+
+    /* Interactive Whiteboard View */
+    .wb-toolbar {
+      background: #fff; padding: 8px 10px; border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between;
+    }
+    .wb-group { display: flex; gap: 5px; align-items: center; }
+    .color-btn {
+      width: 24px; height: 24px; border-radius: 50%; border: 2px solid #cbd5e1; cursor: pointer;
+    }
+    .color-btn.active { transform: scale(1.18); border-color: #0f172a; }
+    .wb-btn {
+      background: #f1f5f9; border: 1px solid #cbd5e1; padding: 5px 8px; border-radius: 7px;
+      font-size: 11px; font-weight: 700; cursor: pointer; color: #0f172a;
+    }
+    .wb-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .wb-canvas-wrap {
+      margin: 10px 12px; background: #fff; border: 2px solid #cbd5e1; border-radius: 12px;
+      overflow: hidden; touch-action: none; position: relative;
+    }
+    canvas#whiteboard { width: 100%; height: 62vh; display: block; cursor: crosshair; }
+
+    /* Sub-folder Drawer */
+    .subview {
+      display: none; position: fixed; inset: 0; background: var(--bg); z-index: 200;
+      overflow-y: auto; padding-bottom: 40px;
+    }
+    .subview.open { display: block; }
+    .sub-header {
+      background: var(--primary); color: #fff; padding: 13px 16px;
+      display: flex; align-items: center; gap: 12px; position: sticky; top: 0;
+    }
+    .back-btn {
+      background: rgba(255,255,255,0.18); border: none; color: #fff;
+      padding: 6px 10px; border-radius: 8px; font-weight: 700; cursor: pointer;
+    }
+    .item-list { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .res-item {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .res-item h5 { font-size: 13.5px; margin-bottom: 2px; }
+    .res-item span { font-size: 11px; color: var(--muted); }
+    .open-pill {
+      background: var(--primary-light); color: #fff; border: none; padding: 7px 12px;
+      border-radius: 8px; font-size: 11.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+
+    /* Modals */
+    .modal-bg {
+      display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65);
+      z-index: 300; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 16px; width: 100%; max-width: 390px; padding: 18px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25); max-height: 90vh; overflow-y: auto;
+    }
+    .modal h3 { font-size: 16.5px; color: var(--primary); margin-bottom: 4px; }
+    .modal p { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+    .inp, select.inp {
+      width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 9px;
+      font-size: 14px; margin-bottom: 9px; outline: none; background: #fff;
+    }
+    .full-btn {
+      width: 100%; padding: 10.5px; background: var(--primary-light); color: #fff;
+      border: none; border-radius: 9px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+    .otp-hint {
+      background: #ecfdf5; color: #065f46; font-size: 12px; padding: 8px 10px;
+      border-radius: 8px; margin-bottom: 9px; display: none;
+    }
+
+    /* Bottom Navigation */
+    nav.bottom {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+      border-top: 1px solid var(--border); display: flex; justify-content: space-around;
+      padding: 7px 0; z-index: 95;
+    }
+    nav.bottom button {
+      background: none; border: none; font-size: 10.5px; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 2px; font-weight: 700; cursor: pointer;
+    }
+    nav.bottom button.active { color: var(--primary-light); }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <div class="logo-svg">
+        <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="29" stroke="#0f2952" stroke-width="4" fill="#eff6ff"/>
+          <path d="M36 10L18 35H31L27 54L46 29H33L36 10Z" fill="#f59e0b" stroke="#0f2952" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>Electrical Shine Institute</h1>
+        <p>By Surendra Sir • GATE | ESE | JE | PSUs</p>
+      </div>
+    </div>
+    <div class="hdr-actions">
+      <button class="admin-pill" onclick="openUploadModal()">+ Upload</button>
+      <button class="login-btn" id="authBtn" onclick="openLogin()">OTP Login</button>
+    </div>
+  </header>
+
+  <!-- TAB 1: HOME DASHBOARD -->
+  <div id="tab-home" class="view active">
+    <div class="banner-wrap">
+      <div class="banner-slider">
+        <div class="slides" id="slides">
+          <div class="slide s1">
+            <div>
+              <span class="slide-tag">ALL-INDIA CBT PORTAL</span>
+              <h2>GATE, ESE, AE/JE & PSU Test Series</h2>
+              <p>IBPS & TCS Pattern • Virtual Calculator • Detailed Solutions</p>
+            </div>
+            <button class="slide-cta" onclick="openFolder('testseries')">Open Test Series →</button>
+          </div>
+          <div class="slide s2">
+            <div>
+              <span class="slide-tag">YOUTUBE LIVE CLASSES</span>
+              <h2>Daily Live & Recorded EE Lectures</h2>
+              <p>Network Theory, Machines, Power System & Numericals</p>
+            </div>
+            <button class="slide-cta" onclick="switchTab('classes')">Watch Live Class →</button>
+          </div>
+          <div class="slide s3">
+            <div>
+              <span class="slide-tag">SMART CLASSROOM BOARD</span>
+              <h2>Interactive Whiteboard & Slide Export</h2>
+              <p>Draw Circuit Diagrams, Solve Numericals & Save PNG</p>
+            </div>
+            <button class="slide-cta" onclick="switchTab('board')">Open Whiteboard →</button>
+          </div>
+        </div>
+      </div>
+      <div class="dots" id="dots">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+
+    <!-- Separate Quick Cards: Live Classes + Test Series -->
+    <div class="sec-head">
+      <h3>Live Classroom & Test Portal</h3>
+      <span>Direct Access</span>
+    </div>
+    <div class="quick-row">
+      <div class="q-card q-live" onclick="switchTab('classes')">
+        <div class="q-top"><span style="font-size:20px;">📺</span><span class="q-badge">LIVE + VOD</span></div>
+        <h4>YouTube Classes</h4>
+        <p>Live Stream & Topic-wise Lectures</p>
+      </div>
+      <div class="q-card q-ts" onclick="openFolder('testseries')">
+        <div class="q-top"><span style="font-size:20px;">📝</span><span class="q-badge">30+ TESTS</span></div>
+        <h4>Test Series Folder</h4>
+        <p>Full Mocks & Subject CBT Tests</p>
+      </div>
+    </div>
+
+    <!-- Exam Folders Grid -->
+    <div class="sec-head">
+      <h3>Exam-Wise Study & Test Folders</h3>
+      <span>6 Folders</span>
+    </div>
+    <div class="grid">
+      <div class="folder-card" onclick="openFolder('gate')">
+        <div class="f-top"><div class="f-icon" style="background:#1d4ed8;">GATE</div><span class="f-count">Folder</span></div>
+        <h4>GATE Electrical</h4>
+        <p>GATE 2027 Mocks, PYQs & Formula Notes</p>
+      </div>
+      <div class="folder-card" onclick="openFolder('ese')">
+        <div class="f-top"><div class="f-icon" style="background:#7c3aed;">ESE</div><span class="f-count">Folder</span></div>
+        <h4>UPSC ESE (IES)</h4>
+        <p>Prelims Paper-1/2 & Conventional Sets</p>
+      </div>
+      <div class="folder-card" onclick="openFolder('aeje')">
+        <div class="f-top"><div class="f-icon" style="background:#b45309;">AE/JE</div><span class="f-count">Folder</span></div>
+        <h4>State AE & JEN</h4>
+        <p>RSEB / RVUNL, RPSC AEN & State JE</p>
+      </div>
+      <div class="folder-card" onclick="openFolder('rrbje')">
+        <div class="f-top"><div class="f-icon" style="background:#047857;">RRB</div><span class="f-count">Folder</span></div>
+        <h4>RRB JE Electrical</h4>
+        <p>CBT-1 & CBT-2 Technical + Science</p>
+      </div>
+      <div class="folder-card" onclick="openFolder('sscje')">
+        <div class="f-top"><div class="f-icon" style="background:#be123c;">SSC</div><span class="f-count">Folder</span></div>
+        <h4>SSC JE Electrical</h4>
+        <p>Paper-1 & 2 CBT Mocks + Rank Tool</p>
+      </div>
+      <div class="folder-card" onclick="openFolder('psus')">
+        <div class="f-top"><div class="f-icon" style="background:#0f766e;">PSUs</div><span class="f-count">Folder</span></div>
+        <h4>PSUs (MT / ET)</h4>
+        <p>CIL, HAL, NMDC, NTPC, PGCIL & BEL</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: YOUTUBE LIVE & UPLOADED CLASSES -->
+  <div id="tab-classes" class="view">
+    <div class="yt-player-box">
+      <iframe id="ytPlayer" class="yt-frame"
+        src="https://www.youtube.com/embed?listType=user_uploads&list=electricalshineinstitute"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen></iframe>
+      <div class="yt-now">
+        <div>
+          <h4 id="nowPlayingTitle">Electrical Shine Institute — Live & Latest Class</h4>
+          <span style="font-size:11px;color:#64748b;">@electricalshineinstitute • Surendra Sir</span>
+        </div>
+        <span class="live-dot">● LIVE / HD</span>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <h3>Uploaded Lectures & Live Streams</h3>
+      <button class="open-pill" style="padding:4px 9px;font-size:11px;" onclick="openUploadModal()">+ Add Class</button>
+    </div>
+    <div class="class-list" id="classList"></div>
+  </div>
+
+  <!-- TAB 3: INTERACTIVE DIGITAL WHITEBOARD -->
+  <div id="tab-board" class="view">
+    <div class="wb-toolbar">
+      <div class="wb-group">
+        <button class="color-btn active" style="background:#0f172a;" onclick="setPen('#0f172a', 3, this)" title="Black Marker"></button>
+        <button class="color-btn" style="background:#1d4ed8;" onclick="setPen('#1d4ed8', 3, this)" title="Blue Marker"></button>
+        <button class="color-btn" style="background:#dc2626;" onclick="setPen('#dc2626', 3, this)" title="Red Highlight"></button>
+        <button class="color-btn" style="background:#15803d;" onclick="setPen('#15803d', 3, this)" title="Green Marker"></button>
+        <button class="wb-btn" id="eraserBtn" onclick="setEraser(this)">Eraser</button>
+      </div>
+      <div class="wb-group">
+        <button class="wb-btn" onclick="toggleGrid()">Grid</button>
+        <button class="wb-btn" onclick="undoBoard()">Undo</button>
+        <button class="wb-btn" onclick="clearBoard()">Clear</button>
+        <button class="wb-btn" style="background:#16a34a;color:#fff;border-color:#16a34a;" onclick="saveBoardPNG()">Save Slide</button>
+      </div>
+    </div>
+    <div class="wb-canvas-wrap">
+      <canvas id="whiteboard"></canvas>
+    </div>
+    <p style="text-align:center;font-size:11px;color:#64748b;padding:0 14px;">
+      Tip: Screen record on karke is board par Network/Machines numericals solve karein aur "Save Slide" se PDF/Telegram notes ke liye image download karein.
+    </p>
+  </div>
+
+  <!-- Sub-Folder Drawer -->
+  <div class="subview" id="subview">
+    <div class="sub-header">
+      <button class="back-btn" onclick="closeFolder()">← Back</button>
+      <h4 id="subTitle">Folder</h4>
+    </div>
+    <div class="item-list" id="subList"></div>
+  </div>
+
+  <!-- Student OTP Login Modal -->
+  <div class="modal-bg" id="loginModal">
+    <div class="modal">
+      <h3>Student OTP Login</h3>
+      <p>10-digit mobile number se login karke tests, live classes aur notes kholein.</p>
+      <div id="stepPhone">
+        <input type="tel" id="phoneInput" class="inp" maxlength="10" placeholder="Enter 10-digit Mobile Number" />
+        <button class="full-btn" onclick="sendOtp()">Send OTP</button>
+      </div>
+      <div id="stepOtp" style="display:none;">
+        <div class="otp-hint" id="otpHint"></div>
+        <input type="number" id="otpInput" class="inp" maxlength="6" placeholder="Enter 6-digit OTP" />
+        <button class="full-btn" onclick="verifyOtp()">Verify & Login</button>
+      </div>
+      <button onclick="closeLogin()" style="margin-top:10px;width:100%;background:none;border:none;color:#64748b;font-size:12px;cursor:pointer;">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Teacher Class / Test Upload Modal -->
+  <div class="modal-bg" id="uploadModal">
+    <div class="modal">
+      <h3>Upload Class / Test / Notes</h3>
+      <p>YouTube Live link, Recorded lecture, ya Test/PDF link kisi bhi folder mein publish karein.</p>
+      <input type="password" id="teacherPin" class="inp" placeholder="Teacher PIN (Default: 1995)" />
+      <select id="uploadTarget" class="inp">
+        <option value="classes">YouTube Live / Recorded Classes</option>
+        <option value="testseries">Test Series Folder</option>
+        <option value="gate">GATE Electrical Folder</option>
+        <option value="ese">UPSC ESE Folder</option>
+        <option value="aeje">State AE & JEN Folder</option>
+        <option value="rrbje">RRB JE Electrical Folder</option>
+        <option value="sscje">SSC JE Electrical Folder</option>
+        <option value="psus">PSUs Folder</option>
+      </select>
+      <input type="text" id="uploadTitle" class="inp" placeholder="Class / Test Title (e.g. Network KCL Live Class-01)" />
+      <input type="text" id="uploadMeta" class="inp" placeholder="Subtitle (e.g. By Surendra Sir • Live 8:00 PM)" />
+      <input type="url" id="uploadUrl" class="inp" placeholder="Paste YouTube Live / Video / PDF / Test Link" />
+      <button class="full-btn" onclick="publishContent()">Publish Now</button>
+      <button onclick="closeUploadModal()" style="margin-top:10px;width:100%;background:none;border:none;color:#64748b;font-size:12px;cursor:pointer;">Close</button>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom">
+    <button id="nav-home" class="active" onclick="switchTab('home')">🏠<span>Home</span></button>
+    <button id="nav-classes" onclick="switchTab('classes')">📺<span>Live Classes</span></button>
+    <button id="nav-board" onclick="switchTab('board')">🖊️<span>Whiteboard</span></button>
+    <button id="nav-ts" onclick="openFolder('testseries')">📝<span>Test Series</span></button>
+  </nav>
+
+  <script>
+    // 1. Banner Auto-Slider
+    let idx = 0;
+    const slides = document.getElementById('slides');
+    const dots = document.querySelectorAll('.dot');
+    setInterval(() => {
+      idx = (idx + 1) % 3;
+      slides.style.transform = `translateX(-${idx * 100}%)`;
+      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+    }, 4000);
+
+    // 2. Default + Custom Saved Content
+    const defaultFolders = {
+      testseries: {
+        title: '📝 Test Series Folder (Live CBT)',
+        items: [
+          { name: 'RSEB / RVUNL JEN Full Mock Series (30 Sets)', meta: '140 Qs • 200 Marks • IBPS Pattern', url: 'https://tiny-pudding-dc9865.netlify.app' },
+          { name: 'GATE 2027 Electrical Full-Length Mock Tests', meta: '65 Qs • 100 Marks • Virtual Calculator', url: 'https://tiny-pudding-dc9865.netlify.app' },
+          { name: 'SSC JE & RRB JE CBT-2 Technical Mock Pack', meta: '100 Technical Qs • Negative Marking', url: 'https://tiny-pudding-dc9865.netlify.app' }
+        ]
+      },
+      gate: {
+        title: '📘 GATE Electrical Folder',
+        items: [
+          { name: 'GATE EE Short Notes & Formula Handbook PDF', meta: 'All 10 Technical Subjects • Revision Ready', url: 'https://t.me/electricalshineinstitue' },
+          { name: 'GATE Last 20 Years Topic-Wise PYQ Practice', meta: 'Step-by-Step Numerical Solutions', url: 'https://tiny-pudding-dc9865.netlify.app' }
+        ]
+      },
+      ese: {
+        title: '🏛️ UPSC ESE (IES) Folder',
+        items: [
+          { name: 'ESE Prelims Paper-2 Electrical Objective Bank', meta: 'Statement & Assertion-Reason Qs', url: 'https://tiny-pudding-dc9865.netlify.app' },
+          { name: 'ESE Paper-1 Engineering Aptitude Notes', meta: 'Ethics, Project Mgmt & Material Science', url: 'https://t.me/electricalshineinstitue' }
+        ]
+      },
+      aeje: {
+        title: '⚡ State AE & JEN Folder',
+        items: [
+          { name: 'RSEB / RVUNL JEN 200 Most Important Questions', meta: 'Core Electrical + Machines + Power System', url: 'https://t.me/electricalshineinstitue' },
+          { name: 'RPSC AEN & State AE Technical Practice Set', meta: 'High-Level Objective & Numericals', url: 'https://tiny-pudding-dc9865.netlify.app' }
+        ]
+      },
+      rrbje: {
+        title: '🚆 RRB JE Electrical Folder',
+        items: [
+          { name: 'RRB JE Network Theory Handwritten Notes + PYQs', meta: 'Basic Concepts, KCL/KVL, Theorems', url: 'https://t.me/electricalshineinstitue' },
+          { name: 'RRB JE CBT-2 Full Syllabus Mock Tests', meta: '150 Qs • Technical + Science + Computer', url: 'https://tiny-pudding-dc9865.netlify.app' }
+        ]
+      },
+      sscje: {
+        title: '📋 SSC JE Electrical Folder',
+        items: [
+          { name: 'SSC JE Paper-1 & Paper-2 CBT Mock Series', meta: 'Latest TCS Pattern • Virtual Calculator', url: 'https://tiny-pudding-dc9865.netlify.app' },
+          { name: 'SSC JE Answer Key & Rank Predictor Tool', meta: 'Shift-wise Normalization & Score Check', url: 'https://t.me/electricalshineinstitue' }
+        ]
+      },
+      psus: {
+        title: '🏭 PSUs (CIL, HAL, NMDC, NTPC, PGCIL)',
+        items: [
+          { name: 'CIL MT, HAL MT & NMDC ET Memory-Based Papers', meta: 'Technical + Aptitude & Reasoning Sets', url: 'https://tiny-pudding-dc9865.netlify.app' },
+          { name: 'NTPC, PGCIL, BEL & NLC Executive Trainee Pack', meta: 'PSU-Specific Speed & Accuracy Drills', url: 'https://t.me/electricalshineinstitue' }
+        ]
+      }
+    };
+
+    const defaultClasses = [
+      { title: 'Network Theory: KCL, KVL & Nodal Analysis Numericals', meta: 'By Surendra Sir • GATE / SSC JE / RRB JE', url: 'https://www.youtube.com/@electricalshineinstitute' },
+      { title: 'Electrical Machines: Transformer & Induction Motor MCQs', meta: 'Live Practice Session • RSEB / PSU Special', url: 'https://www.youtube.com/@electricalshineinstitute' },
+      { title: 'Power Systems: Fault Analysis & Protection Rapid Revision', meta: 'Recorded Class • All AE/JE Exams', url: 'https://www.youtube.com/@electricalshineinstitute' }
+    ];
+
+    let folders = JSON.parse(localStorage.getItem('esi_folders')) || defaultFolders;
+    let classes = JSON.parse(localStorage.getItem('esi_classes')) || defaultClasses;
+
+    function extractYouTubeEmbed(url) {
+      const reg = /(?:youtube\.com\/(?:watch\?v=|live\/|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+      const m = url.match(reg);
+      return m ? `https://www.youtube.com/embed/${m[1]}?autoplay=1` : null;
+    }
+
+    function renderClasses() {
+      const box = document.getElementById('classList');
+      box.innerHTML = classes.map((c, i) => `
+        <div class="class-card">
+          <div>
+            <h5>${c.title}</h5>
+            <span>${c.meta}</span>
+          </div>
+          <button class="open-pill" onclick="playClass(${i})">▶ Watch</button>
+        </div>
+      `).join('');
+    }
+    renderClasses();
+
+    function playClass(i) {
+      const item = classes[i];
+      document.getElementById('nowPlayingTitle').textContent = item.title;
+      const embed = extractYouTubeEmbed(item.url);
+      if (embed) {
+        document.getElementById('ytPlayer').src = embed;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        window.open(item.url, '_blank');
+      }
+    }
+
+    // 3. Tab Switching
+    function switchTab(tab) {
+      closeFolder();
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('nav.bottom button').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      const navBtn = document.getElementById('nav-' + tab);
+      if (navBtn) navBtn.classList.add('active');
+      if (tab === 'board') initBoardSize();
+    }
+
+    // 4. OTP Login
+    let currentUser = localStorage.getItem('esi_user');
+    let generatedOtp = '';
+
+    function updateAuthUI() {
+      const btn = document.getElementById('authBtn');
+      if (currentUser) {
+        btn.textContent = '✓ ' + currentUser.slice(0, 5) + '•••';
+        btn.style.background = '#bbf7d0';
+      } else {
+        btn.textContent = 'OTP Login';
+        btn.style.background = '#f59e0b';
+      }
+    }
+    updateAuthUI();
+
+    function openFolder(key) {
+      if (!currentUser) { openLogin(); return; }
+      const data = folders[key];
+      document.getElementById('subTitle').textContent = data.title;
+      document.getElementById('subList').innerHTML = data.items.map(it => `
+        <div class="res-item">
+          <div>
+            <h5>${it.name}</h5>
+            <span>${it.meta}</span>
+          </div>
+          <button class="open-pill" onclick="window.location.href='${it.url}'">Open</button>
+        </div>
+      `).join('');
+      document.getElementById('subview').classList.add('open');
+    }
+    function closeFolder() { document.getElementById('subview').classList.remove('open'); }
+
+    function openLogin() {
+      document.getElementById('stepPhone').style.display = 'block';
+      document.getElementById('stepOtp').style.display = 'none';
+      document.getElementById('loginModal').classList.add('open');
+    }
+    function closeLogin() { document.getElementById('loginModal').classList.remove('open'); }
+    function sendOtp() {
+      const ph = document.getElementById('phoneInput').value.trim();
+      if (!/^[6-9]\d{9}$/.test(ph)) { alert('Sahi 10-digit mobile number daalein'); return; }
+      generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
+      document.getElementById('stepPhone').style.display = 'none';
+      document.getElementById('stepOtp').style.display = 'block';
+      const hint = document.getElementById('otpHint');
+      hint.style.display = 'block';
+      hint.textContent = `Demo SMS OTP for +91-${ph}: ${generatedOtp}`;
+    }
+    function verifyOtp() {
+      if (document.getElementById('otpInput').value.trim() === generatedOtp) {
+        currentUser = document.getElementById('phoneInput').value.trim();
+        localStorage.setItem('esi_user', currentUser);
+        updateAuthUI();
+        closeLogin();
+      } else {
+        alert('Galat OTP! Upar dikhaya gaya 6-digit OTP daalein.');
+      }
+    }
+
+    // 5. Teacher Class / Test Upload Modal
+    function openUploadModal() { document.getElementById('uploadModal').classList.add('open'); }
+    function closeUploadModal() { document.getElementById('uploadModal').classList.remove('open'); }
+    function publishContent() {
+      const pin = document.getElementById('teacherPin').value.trim();
+      if (pin !== '1995') { alert('Galat Teacher PIN!'); return; }
+      const target = document.getElementById('uploadTarget').value;
+      const title = document.getElementById('uploadTitle').value.trim();
+      const meta = document.getElementById('uploadMeta').value.trim() || 'By Surendra Sir • Electrical Shine Institute';
+      const url = document.getElementById('uploadUrl').value.trim();
+      if (!title || !url) { alert('Title aur Link dono bharna zaroori hai'); return; }
+
+      if (target === 'classes') {
+        classes.unshift({ title, meta, url });
+        localStorage.setItem('esi_classes', JSON.stringify(classes));
+        renderClasses();
+        closeUploadModal();
+        switchTab('classes');
+        playClass(0);
+      } else {
+        folders[target].items.unshift({ name: title, meta, url });
+        localStorage.setItem('esi_folders', JSON.stringify(folders));
+        closeUploadModal();
+        openFolder(target);
+      }
+    }
+
+    // 6. Interactive Whiteboard (Pen Tablet + Touch)
+    const canvas = document.getElementById('whiteboard');
+    const ctx = canvas.getContext('2d');
+    let drawing = false, penColor = '#0f172a', penSize = 3, isEraser = false, showGrid = false;
+    let history = [];
+
+    function initBoardSize() {
+      const rect = canvas.getBoundingClientRect();
+      if (canvas.width !== Math.floor(rect.width) || canvas.height !== Math.floor(rect.height)) {
+        const prev = canvas.toDataURL();
+        canvas.width = Math.floor(rect.width);
+        canvas.height = Math.floor(rect.height);
+        fillWhite();
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0);
+        img.src = prev;
+      }
+    }
+    function fillWhite() {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      if (showGrid) {
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 1;
+        for (let x = 0; x < canvas.width; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke(); }
+        for (let y = 0; y < canvas.height; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke(); }
+      }
+    }
+    function saveState() {
+      if (history.length > 20) history.shift();
+      history.push(canvas.toDataURL());
+    }
+    function getPos(e) {
+      const r = canvas.getBoundingClientRect();
+      const t = e.touches ? e.touches[0] : e;
+      return { x: t.clientX - r.left, y: t.clientY - r.top };
+    }
+    function startDraw(e) {
+      e.preventDefault();
+      saveState();
+      drawing = true;
+      const p = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+    }
+    function moveDraw(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const p = getPos(e);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = isEraser ? '#ffffff' : penColor;
+      ctx.lineWidth = isEraser ? 22 : penSize;
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    }
+    function endDraw() { drawing = false; }
+
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mousemove', moveDraw);
+    window.addEventListener('mouseup', endDraw);
+    canvas.addEventListener('touchstart', startDraw, { passive: false });
+    canvas.addEventListener('touchmove', moveDraw, { passive: false });
+    canvas.addEventListener('touchend', endDraw);
+
+    function setPen(color, size, el) {
+      isEraser = false; penColor = color; penSize = size;
+      document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('eraserBtn').classList.remove('active');
+      el.classList.add('active');
+    }
+    function setEraser(el) {
+      isEraser = true;
+      document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+    }
+    function toggleGrid() { showGrid = !showGrid; saveState(); fillWhite(); }
+    function undoBoard() {
+      if (!history.length) return;
+      const img = new Image();
+      img.onload = () => { ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.drawImage(img, 0, 0); };
+      img.src = history.pop();
+    }
+    function clearBoard() { saveState(); fillWhite(); }
+    function saveBoardPNG() {
+      const a = document.createElement('a');
+      a.download = 'Electrical_Shine_Slide_' + Date.now() + '.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    }
+  </script>
+</body>
+</html>
