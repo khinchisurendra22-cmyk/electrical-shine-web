@@ -78,11 +78,9 @@
     .sec-head h3 { font-size: 14.5px; font-weight: 700; color: var(--primary); }
     .sec-head span { font-size: 11px; color: var(--muted); }
 
-    /* Highlighted Cards (Live + Test Series) */
+    /* Quick Cards */
     .quick-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 4px 14px 6px; }
-    .q-card {
-      border-radius: 13px; padding: 12px; cursor: pointer; display: flex; flex-direction: column; gap: 6px;
-    }
+    .q-card { border-radius: 13px; padding: 12px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; }
     .q-ts { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 1.5px solid #f59e0b; }
     .q-live { background: linear-gradient(135deg, #fef2f2, #fee2e2); border: 1.5px solid #ef4444; }
     .q-top { display: flex; justify-content: space-between; align-items: center; }
@@ -107,7 +105,7 @@
     .folder-card h4 { font-size: 13.5px; font-weight: 700; margin-bottom: 2px; }
     .folder-card p { font-size: 11px; color: var(--muted); line-height: 1.3; }
 
-    /* YouTube Live & Classes View */
+    /* YouTube Live & Classes */
     .yt-player-box {
       margin: 12px 14px; background: #000; border-radius: 14px; overflow: hidden;
       box-shadow: 0 6px 16px rgba(0,0,0,0.2);
@@ -115,10 +113,7 @@
     .yt-frame { width: 100%; aspect-ratio: 16 / 9; border: none; display: block; }
     .yt-now { background: #fff; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; }
     .yt-now h4 { font-size: 14px; color: var(--primary); }
-    .live-dot {
-      background: #fee2e2; color: #dc2626; font-size: 10.5px; font-weight: 800;
-      padding: 3px 8px; border-radius: 99px;
-    }
+    .live-dot { background: #fee2e2; color: #dc2626; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 99px; }
     .class-list { padding: 6px 14px; display: flex; flex-direction: column; gap: 9px; }
     .class-card {
       background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px;
@@ -127,15 +122,13 @@
     .class-card h5 { font-size: 13.5px; margin-bottom: 2px; }
     .class-card span { font-size: 11px; color: var(--muted); }
 
-    /* Interactive Whiteboard View */
+    /* Interactive Whiteboard */
     .wb-toolbar {
       background: #fff; padding: 8px 10px; border-bottom: 1px solid var(--border);
       display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between;
     }
     .wb-group { display: flex; gap: 5px; align-items: center; }
-    .color-btn {
-      width: 24px; height: 24px; border-radius: 50%; border: 2px solid #cbd5e1; cursor: pointer;
-    }
+    .color-btn { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #cbd5e1; cursor: pointer; }
     .color-btn.active { transform: scale(1.18); border-color: #0f172a; }
     .wb-btn {
       background: #f1f5f9; border: 1px solid #cbd5e1; padding: 5px 8px; border-radius: 7px;
@@ -194,10 +187,12 @@
       width: 100%; padding: 10.5px; background: var(--primary-light); color: #fff;
       border: none; border-radius: 9px; font-size: 13.5px; font-weight: 700; cursor: pointer;
     }
-    .otp-hint {
-      background: #ecfdf5; color: #065f46; font-size: 12px; padding: 8px 10px;
-      border-radius: 8px; margin-bottom: 9px; display: none;
+    .full-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .status-msg {
+      font-size: 12px; padding: 8px 10px; border-radius: 8px; margin-bottom: 9px; display: none;
     }
+    .status-ok { background: #ecfdf5; color: #065f46; display: block; }
+    .status-err { background: #fef2f2; color: #991b1b; display: block; }
 
     /* Bottom Navigation */
     nav.bottom {
@@ -272,7 +267,6 @@
       </div>
     </div>
 
-    <!-- Separate Quick Cards: Live Classes + Test Series -->
     <div class="sec-head">
       <h3>Live Classroom & Test Portal</h3>
       <span>Direct Access</span>
@@ -290,7 +284,6 @@
       </div>
     </div>
 
-    <!-- Exam Folders Grid -->
     <div class="sec-head">
       <h3>Exam-Wise Study & Test Folders</h3>
       <span>6 Folders</span>
@@ -356,10 +349,10 @@
   <div id="tab-board" class="view">
     <div class="wb-toolbar">
       <div class="wb-group">
-        <button class="color-btn active" style="background:#0f172a;" onclick="setPen('#0f172a', 3, this)" title="Black Marker"></button>
-        <button class="color-btn" style="background:#1d4ed8;" onclick="setPen('#1d4ed8', 3, this)" title="Blue Marker"></button>
-        <button class="color-btn" style="background:#dc2626;" onclick="setPen('#dc2626', 3, this)" title="Red Highlight"></button>
-        <button class="color-btn" style="background:#15803d;" onclick="setPen('#15803d', 3, this)" title="Green Marker"></button>
+        <button class="color-btn active" style="background:#0f172a;" onclick="setPen('#0f172a', 3, this)"></button>
+        <button class="color-btn" style="background:#1d4ed8;" onclick="setPen('#1d4ed8', 3, this)"></button>
+        <button class="color-btn" style="background:#dc2626;" onclick="setPen('#dc2626', 3, this)"></button>
+        <button class="color-btn" style="background:#15803d;" onclick="setPen('#15803d', 3, this)"></button>
         <button class="wb-btn" id="eraserBtn" onclick="setEraser(this)">Eraser</button>
       </div>
       <div class="wb-group">
@@ -372,9 +365,6 @@
     <div class="wb-canvas-wrap">
       <canvas id="whiteboard"></canvas>
     </div>
-    <p style="text-align:center;font-size:11px;color:#64748b;padding:0 14px;">
-      Tip: Screen record on karke is board par Network/Machines numericals solve karein aur "Save Slide" se PDF/Telegram notes ke liye image download karein.
-    </p>
   </div>
 
   <!-- Sub-Folder Drawer -->
@@ -386,30 +376,31 @@
     <div class="item-list" id="subList"></div>
   </div>
 
-  <!-- Student OTP Login Modal -->
+  <!-- Real Firebase Mobile OTP Login Modal -->
   <div class="modal-bg" id="loginModal">
     <div class="modal">
-      <h3>Student OTP Login</h3>
-      <p>10-digit mobile number se login karke tests, live classes aur notes kholein.</p>
+      <h3>Mobile SMS OTP Login</h3>
+      <p>Apne 10-digit Indian mobile number (+91) par real SMS OTP mangwayein.</p>
+      <div id="authStatus" class="status-msg"></div>
       <div id="stepPhone">
         <input type="tel" id="phoneInput" class="inp" maxlength="10" placeholder="Enter 10-digit Mobile Number" />
-        <button class="full-btn" onclick="sendOtp()">Send OTP</button>
+        <div id="recaptcha-container" style="margin-bottom:8px;"></div>
+        <button class="full-btn" id="sendOtpBtn" onclick="sendRealOtp()">Send Real SMS OTP</button>
       </div>
       <div id="stepOtp" style="display:none;">
-        <div class="otp-hint" id="otpHint"></div>
-        <input type="number" id="otpInput" class="inp" maxlength="6" placeholder="Enter 6-digit OTP" />
-        <button class="full-btn" onclick="verifyOtp()">Verify & Login</button>
+        <input type="number" id="otpInput" class="inp" maxlength="6" placeholder="Enter 6-digit SMS OTP" />
+        <button class="full-btn" id="verifyOtpBtn" onclick="verifyRealOtp()">Verify & Login</button>
       </div>
       <button onclick="closeLogin()" style="margin-top:10px;width:100%;background:none;border:none;color:#64748b;font-size:12px;cursor:pointer;">Cancel</button>
     </div>
   </div>
 
-  <!-- Teacher Class / Test Upload Modal -->
+  <!-- Teacher Upload Modal -->
   <div class="modal-bg" id="uploadModal">
     <div class="modal">
       <h3>Upload Class / Test / Notes</h3>
-      <p>YouTube Live link, Recorded lecture, ya Test/PDF link kisi bhi folder mein publish karein.</p>
-      <input type="password" id="teacherPin" class="inp" placeholder="Teacher PIN (Default: 1995)" />
+      <p>YouTube Live link, Recorded lecture, ya Test/PDF link publish karein.</p>
+      <input type="password" id="teacherPin" class="inp" placeholder="Teacher PIN (1995)" />
       <select id="uploadTarget" class="inp">
         <option value="classes">YouTube Live / Recorded Classes</option>
         <option value="testseries">Test Series Folder</option>
@@ -420,8 +411,8 @@
         <option value="sscje">SSC JE Electrical Folder</option>
         <option value="psus">PSUs Folder</option>
       </select>
-      <input type="text" id="uploadTitle" class="inp" placeholder="Class / Test Title (e.g. Network KCL Live Class-01)" />
-      <input type="text" id="uploadMeta" class="inp" placeholder="Subtitle (e.g. By Surendra Sir • Live 8:00 PM)" />
+      <input type="text" id="uploadTitle" class="inp" placeholder="Class / Test Title" />
+      <input type="text" id="uploadMeta" class="inp" placeholder="Subtitle (e.g. By Surendra Sir • Live)" />
       <input type="url" id="uploadUrl" class="inp" placeholder="Paste YouTube Live / Video / PDF / Test Link" />
       <button class="full-btn" onclick="publishContent()">Publish Now</button>
       <button onclick="closeUploadModal()" style="margin-top:10px;width:100%;background:none;border:none;color:#64748b;font-size:12px;cursor:pointer;">Close</button>
@@ -436,8 +427,26 @@
     <button id="nav-ts" onclick="openFolder('testseries')">📝<span>Test Series</span></button>
   </nav>
 
+  <!-- Firebase Compat SDKs for Single-File HTML -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
   <script>
-    // 1. Banner Auto-Slider
+    // Real Firebase Configuration (electrical-shine-app)
+    const firebaseConfig = {
+      apiKey: "AIzaSyAm2KbQ5nuN_FkTNcxHdKVaM-PAB-8Utag",
+      authDomain: "electrical-shine-app.firebaseapp.com",
+      projectId: "electrical-shine-app",
+      storageBucket: "electrical-shine-app.firebasestorage.app",
+      messagingSenderId: "867298762258",
+      appId: "1:867298762258:web:b9541b031ec904d6e882cb",
+      measurementId: "G-XZ5LYKJ64X"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    auth.languageCode = 'en';
+
+    // Banner Auto-Slider
     let idx = 0;
     const slides = document.getElementById('slides');
     const dots = document.querySelectorAll('.dot');
@@ -447,7 +456,7 @@
       dots.forEach((d, i) => d.classList.toggle('active', i === idx));
     }, 4000);
 
-    // 2. Default + Custom Saved Content
+    // Folders & Classes Data
     const defaultFolders = {
       testseries: {
         title: '📝 Test Series Folder (Live CBT)',
@@ -517,8 +526,7 @@
     }
 
     function renderClasses() {
-      const box = document.getElementById('classList');
-      box.innerHTML = classes.map((c, i) => `
+      document.getElementById('classList').innerHTML = classes.map((c, i) => `
         <div class="class-card">
           <div>
             <h5>${c.title}</h5>
@@ -542,7 +550,6 @@
       }
     }
 
-    // 3. Tab Switching
     function switchTab(tab) {
       closeFolder();
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -553,14 +560,23 @@
       if (tab === 'board') initBoardSize();
     }
 
-    // 4. OTP Login
+    // Real Firebase Phone Auth Logic
     let currentUser = localStorage.getItem('esi_user');
-    let generatedOtp = '';
+    let confirmationResultObj = null;
+    let recaptchaVerifierObj = null;
+
+    auth.onAuthStateChanged(user => {
+      if (user && user.phoneNumber) {
+        currentUser = user.phoneNumber;
+        localStorage.setItem('esi_user', currentUser);
+      }
+      updateAuthUI();
+    });
 
     function updateAuthUI() {
       const btn = document.getElementById('authBtn');
       if (currentUser) {
-        btn.textContent = '✓ ' + currentUser.slice(0, 5) + '•••';
+        btn.textContent = '✓ ' + currentUser.slice(-10, -5) + '•••';
         btn.style.background = '#bbf7d0';
       } else {
         btn.textContent = 'OTP Login';
@@ -568,6 +584,12 @@
       }
     }
     updateAuthUI();
+
+    function setAuthStatus(msg, ok) {
+      const box = document.getElementById('authStatus');
+      box.textContent = msg;
+      box.className = 'status-msg ' + (ok ? 'status-ok' : 'status-err');
+    }
 
     function openFolder(key) {
       if (!currentUser) { openLogin(); return; }
@@ -587,38 +609,72 @@
     function closeFolder() { document.getElementById('subview').classList.remove('open'); }
 
     function openLogin() {
+      document.getElementById('authStatus').className = 'status-msg';
       document.getElementById('stepPhone').style.display = 'block';
       document.getElementById('stepOtp').style.display = 'none';
       document.getElementById('loginModal').classList.add('open');
-    }
-    function closeLogin() { document.getElementById('loginModal').classList.remove('open'); }
-    function sendOtp() {
-      const ph = document.getElementById('phoneInput').value.trim();
-      if (!/^[6-9]\d{9}$/.test(ph)) { alert('Sahi 10-digit mobile number daalein'); return; }
-      generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
-      document.getElementById('stepPhone').style.display = 'none';
-      document.getElementById('stepOtp').style.display = 'block';
-      const hint = document.getElementById('otpHint');
-      hint.style.display = 'block';
-      hint.textContent = `Demo SMS OTP for +91-${ph}: ${generatedOtp}`;
-    }
-    function verifyOtp() {
-      if (document.getElementById('otpInput').value.trim() === generatedOtp) {
-        currentUser = document.getElementById('phoneInput').value.trim();
-        localStorage.setItem('esi_user', currentUser);
-        updateAuthUI();
-        closeLogin();
-      } else {
-        alert('Galat OTP! Upar dikhaya gaya 6-digit OTP daalein.');
+      if (!recaptchaVerifierObj) {
+        recaptchaVerifierObj = new firebase.auth.RecaptchaVerifier('recaptcha-container', {
+          size: 'invisible'
+        });
       }
     }
+    function closeLogin() { document.getElementById('loginModal').classList.remove('open'); }
 
-    // 5. Teacher Class / Test Upload Modal
+    function sendRealOtp() {
+      const ph = document.getElementById('phoneInput').value.trim();
+      if (!/^[6-9]\d{9}$/.test(ph)) {
+        setAuthStatus('Kripya sahi 10-digit Indian mobile number daalein.', false);
+        return;
+      }
+      const btn = document.getElementById('sendOtpBtn');
+      btn.disabled = true;
+      btn.textContent = 'Sending SMS...';
+      auth.signInWithPhoneNumber('+91' + ph, recaptchaVerifierObj)
+        .then(res => {
+          confirmationResultObj = res;
+          document.getElementById('stepPhone').style.display = 'none';
+          document.getElementById('stepOtp').style.display = 'block';
+          setAuthStatus(`+91-${ph} par SMS OTP bhej diya gaya hai!`, true);
+        })
+        .catch(err => {
+          setAuthStatus('SMS Error: ' + err.message, false);
+          btn.disabled = false;
+          btn.textContent = 'Send Real SMS OTP';
+        });
+    }
+
+    function verifyRealOtp() {
+      const code = document.getElementById('otpInput').value.trim();
+      if (code.length !== 6 || !confirmationResultObj) {
+        setAuthStatus('6-digit SMS OTP daalein.', false);
+        return;
+      }
+      const btn = document.getElementById('verifyOtpBtn');
+      btn.disabled = true;
+      btn.textContent = 'Verifying...';
+      confirmationResultObj.confirm(code)
+        .then(result => {
+          currentUser = result.user.phoneNumber;
+          localStorage.setItem('esi_user', currentUser);
+          updateAuthUI();
+          closeLogin();
+        })
+        .catch(() => {
+          setAuthStatus('Galat ya expired OTP! Dobara check karein.', false);
+          btn.disabled = false;
+          btn.textContent = 'Verify & Login';
+        });
+    }
+
+    // Teacher Upload Modal
     function openUploadModal() { document.getElementById('uploadModal').classList.add('open'); }
     function closeUploadModal() { document.getElementById('uploadModal').classList.remove('open'); }
     function publishContent() {
-      const pin = document.getElementById('teacherPin').value.trim();
-      if (pin !== '1995') { alert('Galat Teacher PIN!'); return; }
+      if (document.getElementById('teacherPin').value.trim() !== '1995') {
+        alert('Galat Teacher PIN!');
+        return;
+      }
       const target = document.getElementById('uploadTarget').value;
       const title = document.getElementById('uploadTitle').value.trim();
       const meta = document.getElementById('uploadMeta').value.trim() || 'By Surendra Sir • Electrical Shine Institute';
@@ -640,11 +696,10 @@
       }
     }
 
-    // 6. Interactive Whiteboard (Pen Tablet + Touch)
+    // Interactive Whiteboard
     const canvas = document.getElementById('whiteboard');
     const ctx = canvas.getContext('2d');
-    let drawing = false, penColor = '#0f172a', penSize = 3, isEraser = false, showGrid = false;
-    let history = [];
+    let drawing = false, penColor = '#0f172a', penSize = 3, isEraser = false, showGrid = false, history = [];
 
     function initBoardSize() {
       const rect = canvas.getBoundingClientRect();
@@ -668,33 +723,21 @@
         for (let y = 0; y < canvas.height; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke(); }
       }
     }
-    function saveState() {
-      if (history.length > 20) history.shift();
-      history.push(canvas.toDataURL());
-    }
+    function saveState() { if (history.length > 20) history.shift(); history.push(canvas.toDataURL()); }
     function getPos(e) {
       const r = canvas.getBoundingClientRect();
       const t = e.touches ? e.touches[0] : e;
       return { x: t.clientX - r.left, y: t.clientY - r.top };
     }
-    function startDraw(e) {
-      e.preventDefault();
-      saveState();
-      drawing = true;
-      const p = getPos(e);
-      ctx.beginPath();
-      ctx.moveTo(p.x, p.y);
-    }
+    function startDraw(e) { e.preventDefault(); saveState(); drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }
     function moveDraw(e) {
       if (!drawing) return;
       e.preventDefault();
       const p = getPos(e);
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
       ctx.strokeStyle = isEraser ? '#ffffff' : penColor;
       ctx.lineWidth = isEraser ? 22 : penSize;
-      ctx.lineTo(p.x, p.y);
-      ctx.stroke();
+      ctx.lineTo(p.x, p.y); ctx.stroke();
     }
     function endDraw() { drawing = false; }
 
